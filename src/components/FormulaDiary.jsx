@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { BookMarked, Search, Plus, Calendar, Trash2, HelpCircle, AlertCircle, FileText, X, Copy, Check } from 'lucide-react';
 import MathText from './MathText';
 import { PRELOADED_FORMULAS } from '../utils/preloadedFormulas';
+import { API_BASE } from '../utils/apiConfig';
 
 const categories = [
   'All',
@@ -37,20 +38,20 @@ export default function FormulaDiary({ formulas, setFormulas, addNotification })
   const seedFormulas = async () => {
     try {
       // First get all formulas
-      const res = await fetch('/api/formulas');
+      const res = await fetch(`${API_BASE}/api/formulas`);
       if (res.ok) {
         let list = await res.json();
         
         // If DB is empty, run seed call
         if (list.length === 0) {
           console.log("Seeding preloaded formulas...");
-          const seedRes = await fetch('/api/formulas/seed', {
+          const seedRes = await fetch(`${API_BASE}/api/formulas/seed`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(PRELOADED_FORMULAS)
           });
           if (seedRes.ok) {
-            const refreshRes = await fetch('/api/formulas');
+            const refreshRes = await fetch(`${API_BASE}/api/formulas`);
             list = await refreshRes.json();
           }
         }
@@ -82,7 +83,7 @@ export default function FormulaDiary({ formulas, setFormulas, addNotification })
     }
 
     try {
-      const res = await fetch('/api/formulas', {
+      const res = await fetch(`${API_BASE}/api/formulas`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...newFormula, isPreloaded: false })
@@ -121,7 +122,7 @@ export default function FormulaDiary({ formulas, setFormulas, addNotification })
     if (!window.confirm("Delete this formula from your diary?")) return;
 
     try {
-      const res = await fetch(`/api/formulas/${id}`, {
+      const res = await fetch(`${API_BASE}/api/formulas/${id}`, {
         method: 'DELETE'
       });
       if (res.ok) {

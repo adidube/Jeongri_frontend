@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Terminal, Send, CheckCircle2, ShieldAlert, Cpu, HardDrive, Clock, AlertTriangle } from 'lucide-react';
+import { API_BASE } from '../utils/apiConfig';
 
 export default function DiagnosticPanel({ addNotification }) {
   const [reports, setReports] = useState([]);
@@ -9,7 +10,7 @@ export default function DiagnosticPanel({ addNotification }) {
   const fetchReports = async () => {
     setLoading(true);
     try {
-      const res = await fetch('/api/reports');
+      const res = await fetch(`${API_BASE}/api/reports`);
       if (res.ok) {
         const data = await res.json();
         setReports(data);
@@ -57,7 +58,7 @@ export default function DiagnosticPanel({ addNotification }) {
         logs: mockLogs
       };
 
-      const res = await fetch('/api/reports', {
+      const res = await fetch(`${API_BASE}/api/reports`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -78,7 +79,7 @@ export default function DiagnosticPanel({ addNotification }) {
 
   const handleSendReportToDeveloper = async (id) => {
     try {
-      const res = await fetch(`/api/reports/${id}/send`, {
+      const res = await fetch(`${API_BASE}/api/reports/${id}/send`, {
         method: 'PUT'
       });
       if (res.ok) {

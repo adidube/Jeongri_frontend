@@ -3,6 +3,7 @@ import { Sparkles, Mic, Image, Loader2, AlertCircle, Plus, X, BookOpen, Volume2,
 import { parseVoiceToEngineering } from '../utils/voiceEngine';
 import { validateEngineeringText, checkReynoldsConsistency } from '../utils/validator';
 import { createWorker } from 'tesseract.js';
+import { API_BASE } from '../utils/apiConfig';
 
 export default function QuestionForm({ onQuestionSaved, addNotification, setActiveTab }) {
   const [formData, setFormData] = useState({
@@ -87,7 +88,7 @@ export default function QuestionForm({ onQuestionSaved, addNotification, setActi
         console.error('Speech recognition error:', e);
         setIsRecording(false);
         // Log to diagnostics silently
-        fetch('/api/reports', {
+        fetch(`${API_BASE}/api/reports`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -186,7 +187,7 @@ export default function QuestionForm({ onQuestionSaved, addNotification, setActi
     } catch (err) {
       console.error('Tesseract OCR error:', err);
       // Log error to diagnostic DB
-      fetch('/api/reports', {
+      fetch(`${API_BASE}/api/reports`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -271,7 +272,7 @@ export default function QuestionForm({ onQuestionSaved, addNotification, setActi
     };
 
     try {
-      const res = await fetch('/api/questions', {
+      const res = await fetch(`${API_BASE}/api/questions`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)

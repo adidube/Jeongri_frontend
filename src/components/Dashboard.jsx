@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Search, SlidersHorizontal, BookOpen, Plus, Calendar, Tag, ChevronDown, ChevronUp, Download, PlusSquare, AlertCircle } from 'lucide-react';
 import MathText from './MathText';
 import { generatePdf } from './PdfGenerator';
+import { API_BASE } from '../utils/apiConfig';
 
 const disciplines = [
   'All',
@@ -24,7 +25,7 @@ export default function Dashboard({ questions, setQuestions, activeTab, setActiv
   // Fetch questions from backend
   const fetchQuestions = async () => {
     try {
-      let url = '/api/questions';
+      let url = `${API_BASE}/api/questions`;
       const params = [];
       if (selectedDiscipline !== 'All') {
         params.push(`discipline=${encodeURIComponent(selectedDiscipline)}`);
@@ -92,7 +93,7 @@ export default function Dashboard({ questions, setQuestions, activeTab, setActiv
         variables: `Identify and edit variables manually.`
       };
 
-      const res = await fetch('/api/formulas', {
+      const res = await fetch(`${API_BASE}/api/formulas`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -123,7 +124,7 @@ export default function Dashboard({ questions, setQuestions, activeTab, setActiv
     if (!window.confirm("Are you sure you want to delete this question?")) return;
     
     try {
-      const res = await fetch(`/api/questions/${id}`, {
+      const res = await fetch(`${API_BASE}/api/questions/${id}`, {
         method: 'DELETE'
       });
       if (res.ok) {

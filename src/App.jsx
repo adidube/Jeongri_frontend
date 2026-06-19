@@ -5,6 +5,7 @@ import QuestionForm from './components/QuestionForm';
 import FormulaDiary from './components/FormulaDiary';
 import DiagnosticPanel from './components/DiagnosticPanel';
 import { AlertCircle, CheckCircle, Info, Sparkles, X } from 'lucide-react';
+import { API_BASE } from './utils/apiConfig';
 
 const DEFAULT_QUESTIONS = [
   {
@@ -54,19 +55,19 @@ export default function App() {
   // Seed default questions if database is empty on mount
   const checkAndSeedQuestions = async () => {
     try {
-      const res = await fetch('/api/questions');
+      const res = await fetch(`${API_BASE}/api/questions`);
       if (res.ok) {
         const list = await res.json();
         if (list.length === 0) {
           console.log("Seeding default engineering questions...");
-          const seedRes = await fetch('/api/questions/seed', {
+          const seedRes = await fetch(`${API_BASE}/api/questions/seed`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(DEFAULT_QUESTIONS)
           });
           
           if (seedRes.ok) {
-            const refRes = await fetch('/api/questions');
+            const refRes = await fetch(`${API_BASE}/api/questions`);
             if (refRes.ok) {
               const seededList = await refRes.json();
               setQuestions(seededList);
